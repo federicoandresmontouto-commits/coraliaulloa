@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turnos · Coralia</title>
+  <meta name="description" content="Reserva de turnos para pacientes de Coralia.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo-simbolo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand" aria-label="Coralia, inicio"><img src="assets/logo-wordmark.png" alt="Coralia"></a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="sobre.html">Sobre mí</a>
+      <a href="espacios.html">Espacios</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="turnos.html" class="nav-cta" aria-current="page">Turnos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="reveal">
+        <p class="eyebrow">Turnos</p>
+        <h1>Reservá tu <em>horario.</em></h1>
+        <p class="gate-note">Esta página es para pacientes que ya iniciaron su proceso. Si es tu primera consulta, escribime por WhatsApp.</p>
+        <div class="actions">
+          <a class="btn btn-ghost" data-wa href="#">Primera vez: WhatsApp</a>
+        </div>
+      </div>
+      <figure class="reveal" style="margin:0">
+        <img class="split-img" src="assets/bg-vaso.jpg" alt="Vaso de vidrio sobre un banco de madera" style="object-position:center 40%">
+      </figure>
+    </section>
+
+    <section>
+      <div class="contact-grid">
+        <form id="gate-form" class="panel reveal" novalidate>
+          <p class="eyebrow">Acceso para pacientes</p>
+          <h2 style="margin-top:0">Ingresá tu código</h2>
+          <p class="fine">Es un código personal que te comparte Coralia. No es necesario crear una cuenta.</p>
+          <label>Código personal
+            <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </label>
+          <p class="form-status" id="gate-status" role="status"></p>
+          <button class="btn" type="submit">Ingresar</button>
+        </form>
+
+        <div class="reveal">
+          <p class="eyebrow">Cómo funciona</p>
+          <h2>Elegí día y horario</h2>
+          <p>Vas a ver los horarios libres de las próximas semanas. Podés elegir uno o pedir el primero disponible.</p>
+          <p class="fine">Te confirmamos la reserva por email.</p>
+        </div>
+      </div>
+
+      <form id="booking-form" class="panel reveal" novalidate hidden style="margin-top:3rem">
+        <fieldset>
+          <legend>Modalidad</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="modality" value="Online" checked><span>Online</span></label>
+            <label class="chip"><input type="radio" name="modality" value="Presencial en Colegiales"><span>Presencial · Colegiales</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Día</legend>
+          <div id="days" class="days"></div>
+          <div><button type="button" class="btn btn-ghost btn-small" id="first-slot">Primer horario disponible</button></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Horario</legend>
+          <div id="slots" class="slots"><p class="muted">Elegí un día para ver los horarios.</p></div>
+        </fieldset>
+
+        <label>Nombre
+          <input name="name" required autocomplete="name">
+        </label>
+        <label>Email
+          <input name="email" type="email" required autocomplete="email">
+        </label>
+        <input type="hidden" id="slot-input" name="slot">
+
+        <p class="form-status" id="booking-status" role="status"></p>
+        <button class="btn" type="submit">Solicitar turno</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img class="foot-logo" src="assets/logo-simbolo.png" alt="">
+    <p>Este consultorio nace desde esa intención: ofrecer un lugar humano, cálido y seguro para quienes necesitan ser escuchados, comprenderse más profundamente y construir nuevas maneras de sentirse mejor.</p>
+    <div class="links">
+      <a data-wa href="#">WhatsApp 11 6756 2049</a>
+      <a data-ig href="#">Instagram @Coralia_Ulloa</a>
+      <a data-mail href="#">coraliaulloa@gmail.com</a>
+    </div>
+    <p class="small">© Coralia · Colegiales, Buenos Aires</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/turnos.js"></script>
+</body>
+</html>

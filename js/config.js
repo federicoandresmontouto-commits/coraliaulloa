@@ -1,33 +1,33 @@
 /*
-  Configuración de Coralia.
-  Editá este archivo para cambiar datos de contacto, horarios y turnos ocupados.
+  Datos de Coralia. Editá este archivo para cambiar contacto, horarios o pacientes habilitados.
 */
 window.CORALIA_CONFIG = {
-  // Email donde llegan los mensajes y solicitudes
-  email: "hola@tu-dominio.com",
+  // Contacto para pacientes nuevas (WhatsApp, sin +, con código de país)
+  whatsapp: "5491167562049",
+  whatsappText: "Hola Coralia, quisiera consultar por un espacio de terapia.",
 
-  // Servicio para recibir formularios (por ejemplo Formspree, gratis).
-  // Pegá acá la URL que te dan, tipo "https://formspree.io/f/xxxxxxx".
-  // Si queda vacío, el formulario abre tu correo con el mensaje listo para enviar.
+  email: "coraliaulloa@gmail.com",
+  instagram: "https://www.instagram.com/Coralia_Ulloa/",
+
+  // Pacientes habilitados para reservar. Cada uno recibe un código personal.
+  // Acá va el SHA-256 de cada código (nunca el código en texto plano).
+  // Para generarlo: echo -n "CODIGO-EN-MAYUSCULAS" | sha256sum
+  // El código de prueba CORALIA-DEMO-2027 es solo para probar: borrarlo antes de publicar.
+  accessHashes: [
+    "1e58bc68798b7cedc3b02e6f82e47b8aedc3af6ba0e4ad38097fdd50f5eb63ec"
+  ],
+
+  // Servicio para recibir las solicitudes (por ejemplo Formspree). Si queda vacío,
+  // la solicitud se envía abriendo el correo con el mensaje listo.
   formEndpoint: "",
 
-  // Duración de cada sesión en minutos
+  // Agenda
   slotMinutes: 50,
-
-  // Días laborables: 0 = domingo, 1 = lunes ... 6 = sábado
-  workDays: [1, 2, 3, 4, 5],
-
-  // Franja horaria de atención
+  workDays: [1, 2, 3, 4, 5],   // 0 domingo ... 6 sábado
   dayStart: "09:00",
   dayEnd: "19:00",
-
-  // Cuántos días hacia adelante se pueden reservar
   daysAhead: 21,
 
-  // Horarios que no están disponibles (ya ocupados o bloqueados).
-  // Formato "AAAA-MM-DD HH:MM"
-  blocked: [
-    // "2027-01-04 10:00",
-    // "2027-01-04 11:00"
-  ]
+  // Horarios no disponibles, formato "AAAA-MM-DD HH:MM"
+  blocked: []
 };

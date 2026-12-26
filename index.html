@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coralia · Psicóloga</title>
   <meta name="description" content="Espacios de terapia online y presenciales en Colegiales. Un lugar de escucha, sin juicio y sin exigencias.">
+  <link rel="icon" href="assets/logo-simbolo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -13,25 +14,25 @@
 <body>
 
   <header class="site-header">
-    <a href="#inicio" class="wordmark" aria-label="Coralia, inicio">CORALIA<sup>©</sup></a>
+    <a href="index.html" class="brand" aria-label="Coralia, inicio"><img src="assets/logo-wordmark.png" alt="Coralia"></a>
     <nav aria-label="Principal">
-      <a href="#sobre">Sobre mí</a>
-      <a href="#espacios">Espacios</a>
-      <a href="#turnos">Turnos</a>
-      <a href="#contacto">Contacto</a>
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="sobre.html">Sobre mí</a>
+      <a href="espacios.html">Espacios</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="turnos.html" class="nav-cta">Turnos</a>
     </nav>
   </header>
 
-  <main id="inicio">
-
+  <main>
     <section class="hero">
-      <div class="hero-text reveal">
-        <p class="eyebrow">Psicóloga · Online y en Colegiales</p>
+      <div class="reveal">
+        <p class="eyebrow">Psicóloga · Online y presencial en Colegiales</p>
         <h1>Hay lugares que no necesitan explicarse. <em>Se sienten.</em></h1>
         <p class="lead">Un espacio de escucha, sin juicio y sin exigencias, donde se puede aprender a volver a uno mismo.</p>
         <div class="actions">
-          <a class="btn" href="#turnos">Reservar mi turno</a>
-          <a class="btn btn-ghost" href="#contacto">Escribirme</a>
+          <a class="btn" href="contacto.html">Quiero empezar</a>
+          <a class="btn btn-ghost" href="turnos.html">Ya soy paciente</a>
         </div>
       </div>
       <figure class="arch reveal">
@@ -41,122 +42,50 @@
       <div class="ring r2" aria-hidden="true"></div>
     </section>
 
-    <section class="quote-band">
-      <p class="reveal">Para poner en palabras la ansiedad, el cansancio y las emociones que a veces desbordan o quedan adentro demasiado tiempo.</p>
-    </section>
-
-    <section id="sobre" class="about">
-      <div class="about-text reveal">
-        <p class="eyebrow">Sobre mí</p>
-        <h2>Mirar cada vez más profundamente en mí misma.</h2>
-        <p>Convertirme en psicóloga, mientras me desarrollaba como maestra de yoga, me empujó a mirar cada vez más profundamente en mí misma.</p>
-        <p>Mi propósito es estar al servicio de las personas, ayudar a que se sientan mejor y puedan vivir de la manera más liviana y plena posible: soltar los pensamientos negativos que nos condicionan, aprender a estar presentes y ser más amables y pacientes con nosotros mismos.</p>
-        <p class="strong">Me siento agradecida de poder acompañar a personas de distintos lugares del mundo en sus procesos de crecimiento personal.</p>
-      </div>
-      <div class="about-mark reveal" aria-hidden="true">
-        <svg class="wave-mark" viewBox="0 0 120 80" fill="none" stroke="#6d4b53" stroke-width="1.2" stroke-linecap="round">
-          <path d="M22 26 C 40 8, 58 14, 66 34 S 92 62, 100 44"/>
-          <path d="M22 44 C 36 30, 50 34, 56 46"/>
-        </svg>
-        <p class="serif-note">Cada proceso tiene su tiempo.</p>
-      </div>
-    </section>
-
-    <section class="pillars" id="espacios">
+    <section class="band" style="background-image:url('assets/bg-sillon.jpg')">
       <div class="reveal">
-        <p class="eyebrow">Espacios</p>
-        <h2>Cómo podemos encontrarnos</h2>
+        <p class="eyebrow">Un lugar para hablar</p>
+        <p class="big">Para entender lo que duele, lo que confunde, lo que pesa.</p>
+      </div>
+    </section>
+
+    <section class="pillars">
+      <div class="center reveal">
+        <p class="eyebrow">Coralia</p>
+        <h2>Conocer el espacio</h2>
       </div>
       <div class="cards">
-        <article class="card reveal">
-          <h3>Online</h3>
-          <p>Sesiones desde tu casa, con la calidez de un encuentro cercano y la privacidad de tu propio espacio.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Presencial</h3>
-          <p>Un consultorio en Colegiales, pensado para que el ruido baje, el cuerpo afloje y algo adentro empiece a acomodarse lentamente.</p>
-        </article>
+        <a class="card reveal" href="sobre.html">
+          <h3>Sobre mí</h3>
+          <p>De la yoga a la psicología: una forma de mirar cada vez más profundamente.</p>
+          <span class="more">Leer más</span>
+        </a>
+        <a class="card reveal" href="espacios.html">
+          <h3>Espacios</h3>
+          <p>Sesiones online o en el consultorio de Colegiales, según lo que te acomode.</p>
+          <span class="more">Ver modalidades</span>
+        </a>
+        <a class="card reveal" href="contacto.html">
+          <h3>Primera vez</h3>
+          <p>Si todavía no sos paciente, escribime por WhatsApp y coordinamos tu primera sesión.</p>
+          <span class="more">Escribirme</span>
+        </a>
       </div>
     </section>
-
-    <section class="split" id="turnos">
-      <div class="intro reveal">
-        <p class="eyebrow">Turnos</p>
-        <h2>Reservá tu horario</h2>
-        <p>Elegí la modalidad, el día y el horario que mejor te acomoden. Si preferís, te reservo el primer horario libre. Te confirmamos por email.</p>
-        <p class="fine">Si ya sos paciente, usá el mismo email con el que empezaste tu proceso.</p>
-      </div>
-
-      <form id="booking-form" class="panel reveal" novalidate>
-        <fieldset>
-          <legend>Modalidad</legend>
-          <div class="choices">
-            <label class="chip"><input type="radio" name="modality" value="Online" checked><span>Online</span></label>
-            <label class="chip"><input type="radio" name="modality" value="Presencial en Colegiales"><span>Presencial · Colegiales</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Día</legend>
-          <div id="days" class="days"></div>
-          <button type="button" class="btn btn-ghost btn-small" id="first-slot">Primer horario disponible</button>
-        </fieldset>
-
-        <fieldset>
-          <legend>Horario</legend>
-          <div id="slots" class="slots"><p class="muted">Elegí un día para ver los horarios.</p></div>
-        </fieldset>
-
-        <label>Nombre
-          <input name="name" required autocomplete="name">
-        </label>
-        <label>Email
-          <input name="email" type="email" required autocomplete="email">
-        </label>
-        <label>Teléfono (opcional)
-          <input name="phone" type="tel" autocomplete="tel">
-        </label>
-        <input type="hidden" name="slot" id="slot-input">
-
-        <p class="form-status" role="status" id="booking-status"></p>
-        <button class="btn" type="submit">Solicitar turno</button>
-      </form>
-    </section>
-
-    <section class="contact" id="contacto">
-      <div class="intro reveal">
-        <p class="eyebrow">Contacto</p>
-        <h2>Escribime</h2>
-        <p>Si todavía no sos paciente y querés contarme qué te trae, escribime. Te respondo con calma.</p>
-      </div>
-
-      <form id="contact-form" class="panel reveal" novalidate>
-        <label>Nombre
-          <input name="name" required autocomplete="name">
-        </label>
-        <label>Email
-          <input name="email" type="email" required autocomplete="email">
-        </label>
-        <label>Qué te gustaría trabajar (opcional)
-          <input name="topic">
-        </label>
-        <label>Mensaje
-          <textarea name="message" rows="5" required></textarea>
-        </label>
-        <p class="form-status" role="status" id="contact-status"></p>
-        <button class="btn" type="submit">Enviar mensaje</button>
-      </form>
-    </section>
-
   </main>
 
   <footer class="site-footer">
-    <p class="wordmark small">CORALIA<sup>©</sup></p>
+    <img class="foot-logo" src="assets/logo-simbolo.png" alt="">
     <p>Este consultorio nace desde esa intención: ofrecer un lugar humano, cálido y seguro para quienes necesitan ser escuchados, comprenderse más profundamente y construir nuevas maneras de sentirse mejor.</p>
-    <p class="muted">Colegiales, Buenos Aires · <a id="footer-mail" href="#">contacto</a></p>
+    <div class="links">
+      <a data-wa href="#">WhatsApp 11 6756 2049</a>
+      <a data-ig href="#">Instagram @Coralia_Ulloa</a>
+      <a data-mail href="#">coraliaulloa@gmail.com</a>
+    </div>
+    <p class="small">© Coralia · Colegiales, Buenos Aires</p>
   </footer>
 
   <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>
