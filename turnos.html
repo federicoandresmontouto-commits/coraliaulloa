@@ -14,112 +14,92 @@
 </head>
 <body>
 
-  <header class="wrap hdr">
-    <a class="lockup" href="index.html" aria-label="Coralia, inicio"><img src="assets/logo-circulo.svg" alt="Coralia"></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="index.html">Inicio</a>
-      <a href="sobre.html">Sobre mí</a>
-      <a href="espacios.html">Espacios</a>
-      <a href="contacto.html">Contacto</a>
-      <a href="turnos.html" aria-current="page">Turnos</a>
-    </nav>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="brand" href="index.html" aria-label="Coralia, inicio"><img src="assets/logo-wordmark.svg" alt="Coralia"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav id="nav" class="nav" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="sobre.html">Sobre mí</a>
+        <a href="espacios.html">Espacios</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="turnos.html" aria-current="page">Turnos</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section style="padding-bottom:0">
-      <div class="wrap t-head">
+    <section class="page-top">
+      <div class="wrap two" style="align-items:end">
         <div>
           <p class="eyebrow">Turnos</p>
-          <h1 style="max-width:12ch">Reservá tu <em>horario.</em></h1>
+          <h1>Reservá tu <em>horario.</em></h1>
         </div>
         <div>
-          <p class="lead">Esta página es para pacientes que ya comenzaron su proceso. Si es tu primera consulta, escribime por WhatsApp y coordinamos.</p>
-          <a class="arrow-link" data-wa href="#" style="margin-top:1.6rem"><span class="ico-arrow"></span>Primera vez · WhatsApp</a>
+          <p class="lead">Para pacientes que ya comenzaron su proceso. Si es tu primera consulta, escribime por WhatsApp.</p>
+          <div style="margin-top:1.6rem"><a class="line-link" data-wa href="#">Primera vez · WhatsApp</a></div>
         </div>
       </div>
     </section>
 
-    <section style="padding-top:clamp(2.5rem,5vw,4rem)">
-      <div class="wrap steps">
+    <section style="padding-top:clamp(1.5rem,3vw,2.5rem)">
+      <div class="wrap">
+        <div class="steps">
 
-        <form id="gate-form" class="step" novalidate>
-          <div class="step-head">
-            <span class="n">01</span>
-            <h2>Ingreso</h2>
-          </div>
-          <div class="step-body">
-            <label class="field">Código personal
-              <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false">
-            </label>
-            <div class="inline">
-              <button class="btn" type="submit">Ingresar</button>
-            </div>
-            <p class="status" id="gate-status" role="status"></p>
-            <p class="fine">Es un código personal que te comparte Coralia. No hace falta crear una cuenta.</p>
-          </div>
-        </form>
-
-        <form id="booking-form" novalidate hidden>
-
-          <div class="step">
-            <div class="step-head">
-              <span class="n">02</span>
-              <h2>Modalidad</h2>
-            </div>
+          <form id="gate-form" class="step" novalidate>
+            <div class="step-head"><span class="n">01</span><h2>Ingreso</h2></div>
             <div class="step-body">
-              <div class="choices">
-                <label class="choice"><input type="radio" name="modality" value="Online" checked> Online</label>
-                <label class="choice"><input type="radio" name="modality" value="Presencial en Colegiales"> Presencial · Colegiales</label>
+              <label class="field">Código personal
+                <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+              </label>
+              <div class="inline"><button class="btn" type="submit">Ingresar</button></div>
+              <p class="status" id="gate-status" role="status"></p>
+              <p class="fine">Es un código personal que te comparte Coralia. No hace falta crear una cuenta.</p>
+            </div>
+          </form>
+
+          <form id="booking-form" novalidate hidden>
+
+            <div class="step">
+              <div class="step-head"><span class="n">02</span><h2>Modalidad</h2></div>
+              <div class="step-body">
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="modality" value="Online" checked> Online</label>
+                  <label class="choice"><input type="radio" name="modality" value="Presencial en Colegiales"> Presencial · Colegiales</label>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="step">
-            <div class="step-head">
-              <span class="n">03</span>
-              <h2>Día</h2>
-            </div>
-            <div class="step-body">
-              <div id="days" class="days"></div>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step-head">
-              <span class="n">04</span>
-              <h2>Horario</h2>
-            </div>
-            <div class="step-body">
-              <div id="slots" class="slots"><p class="muted">Elegí un día para ver los horarios.</p></div>
-              <div><button type="button" class="text-btn" id="first-slot">Primer horario disponible</button></div>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step-head">
-              <span class="n">05</span>
-              <h2>Tus datos</h2>
-            </div>
-            <div class="step-body">
-              <div class="grid2">
-                <label class="field">Nombre
-                  <input name="name" required autocomplete="name">
-                </label>
-                <label class="field">Email
-                  <input name="email" type="email" required autocomplete="email">
-                </label>
+            <div class="step">
+              <div class="step-head"><span class="n">03</span><h2>Día</h2></div>
+              <div class="step-body">
+                <div id="days" class="days"></div>
               </div>
-              <input type="hidden" id="slot-input" name="slot">
             </div>
-          </div>
 
-          <div class="summary">
-            <p id="summary">Elegí un día y un horario.</p>
-            <button class="btn" type="submit">Solicitar turno</button>
-          </div>
-          <p class="status" id="booking-status" role="status"></p>
-        </form>
+            <div class="step">
+              <div class="step-head"><span class="n">04</span><h2>Horario</h2></div>
+              <div class="step-body">
+                <div id="slots" class="slots"><p class="muted">Elegí un día para ver los horarios.</p></div>
+                <div><button type="button" class="text-btn" id="first-slot">Primer horario disponible</button></div>
+              </div>
+            </div>
 
+            <div class="step">
+              <div class="step-head"><span class="n">05</span><h2>Confirmar</h2></div>
+              <div class="step-body">
+                <div class="summary" style="border-top:0;padding-top:0">
+                  <p id="summary">Elegí un día y un horario.</p>
+                  <button class="btn" type="submit">Reservar turno</button>
+                </div>
+                <p class="status" id="booking-status" role="status"></p>
+              </div>
+            </div>
+          </form>
+
+          <div id="mine" class="step" style="display:block" hidden></div>
+
+        </div>
       </div>
     </section>
   </main>

@@ -1,0 +1,17 @@
+# Configuración para Cloudflare Pages (conectado a este repositorio de GitHub).
+# La base D1 y los secretos también se pueden cargar en el panel de Cloudflare (Pages → Settings).
+
+name = "coralia"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "coralia"
+# Reemplazar por el ID que muestra Cloudflare al crear la base (ver README).
+database_id = "REEMPLAZAR-POR-ID-DE-D1"
+
+# Variables que NO van acá (son secretos, se cargan en el panel):
+#   SESSION_SECRET   - cadena aleatoria larga, para firmar las sesiones de pacientes
+#   ACCESS_TEAM_DOMAIN - por ejemplo "tu-equipo.cloudflareaccess.com"
+#   ACCESS_AUD       - el "Application Audience (AUD)" de Cloudflare Access

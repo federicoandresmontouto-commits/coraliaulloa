@@ -1,54 +1,79 @@
-# Coralia · sitio web
+# Coralia · sitio, turnos y administración
 
-Sitio estático en varias páginas (HTML, CSS y JavaScript, sin dependencias). Se sube tal cual a GitHub y se publica con GitHub Pages o Cloudflare Pages.
+Todo vive en este repositorio de GitHub y se publica con Cloudflare Pages. No hay otros servicios.
 
-## Páginas
+## Qué hay
 
-- `index.html`: inicio
-- `sobre.html`: sobre mí
-- `espacios.html`: online y presencial en Colegiales
-- `contacto.html`: pacientes nuevas, por WhatsApp, email e Instagram
-- `turnos.html`: reserva solo para pacientes con código personal
+- **Sitio público**: `index.html`, `sobre.html`, `espacios.html`, `contacto.html`, `turnos.html`.
+- **Turnos** (`/turnos.html` + `functions/api/`): ingreso con código personal, reserva de horarios libres.
+- **Administración** (`/admin/`): crear pacientes, generar y revocar códigos, cancelar turnos y bloquear horarios.
+- **Base de datos** (Cloudflare D1): definida en `schema.sql`.
 
-## Estructura
+## Cómo funcionan los códigos
 
-- `css/styles.css`: paleta del logo y de las piezas, tipografías Cormorant Garamond e Inter, formas de arco
-- `js/config.js`: datos editables (WhatsApp, email, Instagram, códigos de pacientes, horarios, turnos ocupados)
-- `js/turnos.js`: ingreso con código y reserva de turnos
-- `js/site.js`: enlaces de contacto y animación de entrada
-- `assets/`: logos (extraídos de las piezas de Coralia), foto y fondos
+- Cada paciente tiene un código personal (por ejemplo `K7MP-29QD-XA`).
+- La base guarda solo la huella (SHA-256) del código. Si alguien lee la base, no ve los códigos.
+- Coralia genera el código desde `/admin/`. Se muestra una sola vez: hay que copiarlo y mandarlo por WhatsApp.
+- Revocar una paciente la desactiva. Generar un código nuevo invalida el anterior.
+- Al ingresar, el servidor entrega una cookie firmada que dura 8 horas.
 
-## Publicar
+## Puesta en marcha (una sola vez)
 
-1. Crear un repositorio en GitHub y subir los archivos (el contenido de la carpeta, no la carpeta misma).
-2. Settings → Pages → Deploy from a branch → `main` / `(root)`.
-3. Queda en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
+### 1. GitHub
 
-Para Cloudflare Pages, conectá el repositorio y dejá el directorio de build vacío.
+1. Crear un repositorio nuevo (por ejemplo `coralia-web`) y subir todo el contenido de esta carpeta.
 
-## Dar acceso a una paciente
+### 2. Cloudflare Pages
 
-La reserva se habilita con un código personal, que no se guarda en texto plano:
+1. Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**, y elegir el repositorio.
+2. Build command: vacío. Build output directory: `/` (o vacío).
+3. Guardar. Cada cambio en GitHub se publica solo.
 
-1. Elegí un código para la paciente, por ejemplo `MARIA-7K2P`, en mayúsculas.
-2. Generá su huella en una terminal: `echo -n "MARIA-7K2P" | sha256sum`
-3. Pegá solo la huella (el primer bloque de letras y números) en `accessHashes` de `js/config.js`.
-4. Pasale el código a la paciente por WhatsApp.
+### 3. Base de datos D1
 
-Para revocar el acceso, borrá su huella de la lista.
+1. Cloudflare → **Storage & Databases** → **D1** → **Create** → nombre `coralia`.
+2. Copiar el **Database ID** y pegarlo en `wrangler.toml` (`database_id`), o cargarlo en Pages → Settings → Bindings.
+3. Crear las tablas: en la base, pestaña **Console**, pegar el contenido de `schema.sql` y ejecutarlo.
+4. En Pages → **Settings** → **Bindings** → agregar **D1 database** con nombre de variable `DB` y la base `coralia`.
 
-**Importante:** antes de publicar, quitá la huella del código de prueba `CORALIA-DEMO-2027` que viene en `config.js`.
+### 4. Variables secretas
 
-## Configurar antes de publicar
+En Pages → **Settings** → **Environment variables** (marcar como *Encrypted*):
 
-- `formEndpoint`: opcional. En formspree.io se crea un formulario gratis y se pega la URL. Sin eso, las solicitudes abren el correo con el mensaje listo.
-- `dayStart`, `dayEnd`, `workDays`, `slotMinutes`: horarios de atención.
-- `blocked`: horarios no disponibles, formato `"AAAA-MM-DD HH:MM"`.
-- Confirmar la dirección exacta del consultorio en Colegiales (ahora dice solo "Colegiales, Buenos Aires").
+- `SESSION_SECRET`: una cadena larga y aleatoria, por ejemplo la salida de `openssl rand -hex 32`.
+- `ACCESS_TEAM_DOMAIN`: el dominio de tu equipo en Access, por ejemplo `tu-equipo.cloudflareaccess.com`.
+- `ACCESS_AUD`: el valor *Application Audience (AUD) Tag* de la aplicación de Access (paso 5).
 
-## Limitaciones de esta versión
+Después de cargarlas, volver a desplegar el sitio.
 
-- El código no es una seguridad real: como es un sitio estático, quien conozca el código o revise el código fuente puede reservar. Sirve para que no se anote cualquiera, no para proteger datos clínicos.
-- La disponibilidad se mantiene a mano en `blocked`. Si una paciente reserva, agregá ese horario allí, o conectá una agenda real.
-- Para que cada paciente vea o reprograme su turno desde el sitio, hace falta un backend o una agenda con cuentas (por ejemplo Cal.com o Calendly).
-- La verificación de códigos necesita abrir el sitio desde su dirección https (no desde un archivo local).
+### 5. Cloudflare Access (protege la administración)
+
+1. Zero Trust → **Access** → **Applications** → **Add an application** → **Self-hosted**.
+2. Dominio de la aplicación: tu dominio de Pages, con dos rutas: `/admin` y `/api/admin`. Agregar una segunda aplicación igual si Cloudflare lo pide.
+3. Política: **Allow**, con *Emails* igual a `coraliaulloa@gmail.com` (y el tuyo). Método de ingreso: *One-time PIN* por email.
+4. Copiar el **AUD** de la aplicación a `ACCESS_AUD`.
+
+Cualquier otra persona que entre a `/admin` o `/api/admin` recibe la pantalla de Access y no puede pasar.
+
+## Uso diario
+
+- **Nueva paciente**: `/admin` → completar datos → copiar el código que aparece → enviarlo por WhatsApp.
+- **Reemplazar un código perdido**: en la lista de pacientes, "Nuevo código".
+- **Quitar acceso**: "Revocar".
+- **Cancelar un turno**: en "Turnos próximos".
+- **Bloquear un horario** (vacaciones, reuniones): en "Horarios bloqueados".
+
+## Cambiar horarios
+
+Editar `SCHEDULE` en `functions/_lib/util.js` (duración de cada turno, días, horario de inicio y fin, cuántos días hacia adelante se reserva). Subir el cambio a GitHub.
+
+## Recomendaciones
+
+- En Cloudflare → **Security** → **WAF** → **Rate limiting rules**, crear una regla para `/api/login` (por ejemplo, 10 intentos por minuto por IP). Así no se pueden probar códigos en serie.
+- Los datos de pacientes son sensibles. Revisar con un profesional de salud mental qué información se guarda y por cuánto tiempo, y si corresponde informarlo en el sitio.
+
+## Limitaciones honestas
+
+- Esta versión no envía emails automáticos de confirmación: Coralia ve las reservas en `/admin`. Si se quiere, se agrega con un servicio de email transaccional.
+- Las pacientes no pueden cancelar ni reprogramar su propio turno: lo hace Coralia desde `/admin`.
+- No pude probar el despliegue contra tu cuenta de Cloudflare desde acá: conviene hacer el paso 3 y 5 con calma y, ante cualquier error, copiar el mensaje exacto para revisarlo.

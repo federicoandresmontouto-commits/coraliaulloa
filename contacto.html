@@ -13,29 +13,32 @@
 </head>
 <body>
 
-  <header class="wrap hdr">
-    <a class="lockup" href="index.html" aria-label="Coralia, inicio"><img src="assets/logo-circulo.svg" alt="Coralia"></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="index.html">Inicio</a>
-      <a href="sobre.html">Sobre mí</a>
-      <a href="espacios.html">Espacios</a>
-      <a href="contacto.html" aria-current="page">Contacto</a>
-      <a href="turnos.html">Turnos</a>
-    </nav>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="brand" href="index.html" aria-label="Coralia, inicio"><img src="assets/logo-wordmark.svg" alt="Coralia"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav id="nav" class="nav" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="sobre.html">Sobre mí</a>
+        <a href="espacios.html">Espacios</a>
+        <a href="contacto.html" aria-current="page">Contacto</a>
+        <a href="turnos.html">Turnos</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section style="padding-bottom:clamp(3rem,6vw,5rem)">
+    <section class="page-top">
       <div class="wrap">
         <p class="eyebrow reveal">Contacto</p>
-        <h1 class="reveal" style="max-width:15ch">Si es tu primera vez, <em>escribime.</em></h1>
+        <h1 class="reveal">Si es tu primera vez, <em>escribime.</em></h1>
       </div>
     </section>
 
     <section style="padding-top:0">
-      <div class="wrap contact-grid">
+      <div class="wrap two">
         <div class="wa-panel reveal">
-          <p class="eyebrow">Pacientes nuevas</p>
+          <p class="eyebrow" style="margin:0">Pacientes nuevas</p>
           <p>El primer contacto se hace por WhatsApp. Contame brevemente qué te trae y coordinamos tu primera sesión.</p>
           <span class="wa-number">11 6756 2049</span>
           <a class="btn" data-wa href="#">Escribir por WhatsApp</a>
@@ -43,25 +46,30 @@
 
         <div class="contact-list reveal">
           <a data-mail href="#">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="5.5" width="18" height="13"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="5.5" width="18" height="13"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
             <span><span class="lbl">Email</span><span class="val">coraliaulloa@gmail.com</span></span>
-            <span class="ico-arrow"></span>
+            <span class="go">→</span>
           </a>
           <a data-ig href="#">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
             <span><span class="lbl">Instagram</span><span class="val">@Coralia_Ulloa</span></span>
-            <span class="ico-arrow"></span>
+            <span class="go">→</span>
           </a>
           <a href="turnos.html">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3.5" y="5" width="17" height="15"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
             <span><span class="lbl">Ya sos paciente</span><span class="val">Reservar un turno</span></span>
-            <span class="ico-arrow"></span>
+            <span class="go">→</span>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="strip" style="background-image:url('assets/img-tejido.jpg')" aria-hidden="true"></section>
+    <section class="deep" style="padding:clamp(3.5rem,7vw,6rem) 0">
+      <div class="wrap">
+        <p class="statement-plain reveal" style="max-width:18ch">Un lugar para hablar, para entender lo que duele.</p>
+      </div>
+      <img class="trazo trazo-deep" src="assets/curva-celeste.svg" alt="">
+    </section>
   </main>
 
   <footer class="foot">

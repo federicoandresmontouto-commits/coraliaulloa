@@ -13,59 +13,50 @@
 </head>
 <body>
 
-  <header class="wrap hdr">
-    <a class="lockup" href="index.html" aria-label="Coralia, inicio"><img src="assets/logo-circulo.svg" alt="Coralia"></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="index.html">Inicio</a>
-      <a href="sobre.html">Sobre mí</a>
-      <a href="espacios.html" aria-current="page">Espacios</a>
-      <a href="contacto.html">Contacto</a>
-      <a href="turnos.html">Turnos</a>
-    </nav>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="brand" href="index.html" aria-label="Coralia, inicio"><img src="assets/logo-wordmark.svg" alt="Coralia"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav id="nav" class="nav" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="sobre.html">Sobre mí</a>
+        <a href="espacios.html" aria-current="page">Espacios</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="turnos.html">Turnos</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section style="padding-bottom:clamp(3rem,6vw,5rem)">
+    <section class="page-top">
       <div class="wrap">
         <p class="eyebrow reveal">Espacios</p>
-        <h1 class="reveal" style="max-width:14ch">Cada proceso <em>tiene su tiempo.</em></h1>
-        <p class="lead reveal" style="margin-top:2rem">Podés trabajar desde tu casa o en el consultorio de Colegiales. Elegí la modalidad que mejor se adapte a tu vida.</p>
+        <h1 class="reveal">Cada proceso <em>tiene su tiempo.</em></h1>
+        <p class="lead reveal">Podés trabajar desde tu casa o en el consultorio de Colegiales. Elegí la modalidad que mejor se adapte a tu vida.</p>
       </div>
     </section>
 
     <section style="padding-top:0">
       <div class="wrap modes">
-        <div class="mode reveal">
-          <figure class="photo">
-            <img src="assets/img-cuerpo.jpg" alt="Detalle de una manta clara y una tela suave">
-            <img class="curve" src="assets/curva.svg" alt="">
-          </figure>
-          <div class="mode-copy">
-            <p class="eyebrow">01 · Online</p>
-            <h2>Desde tu casa</h2>
-            <p class="lead">Sesiones por videollamada, con la calidez de un encuentro cercano y la privacidad de tu propio espacio.</p>
-            <a class="arrow-link" href="turnos.html"><span class="ico-arrow"></span>Ya soy paciente</a>
-            <p class="fine">Si es tu primera vez, escribime por WhatsApp.</p>
-          </div>
-        </div>
+        <article class="mode-card a reveal">
+          <span class="num">01</span>
+          <h2>Online</h2>
+          <p>Sesiones por videollamada, con la calidez de un encuentro cercano y la privacidad de tu propio espacio.</p>
+          <p class="fine">Pacientes: reservá desde Turnos. Primera vez: escribime por WhatsApp.</p>
+          <div style="margin-top:1rem"><a class="line-link" href="turnos.html">Reservar turno</a></div>
+        </article>
 
-        <div class="mode rev reveal">
-          <figure class="photo">
-            <img src="assets/img-puerta.jpg" alt="Puerta de madera con un picaporte de conchas">
-            <img class="curve" src="assets/curva.svg" alt="">
-          </figure>
-          <div class="mode-copy">
-            <p class="eyebrow">02 · Presencial</p>
-            <h2>En el consultorio, en Colegiales</h2>
-            <p class="lead">Un lugar donde el ruido baja, el cuerpo afloja y algo adentro empieza a acomodarse lentamente.</p>
-            <a class="arrow-link" href="contacto.html"><span class="ico-arrow"></span>Consultar por WhatsApp</a>
-            <p class="fine">La dirección exacta se confirma al coordinar el primer turno.</p>
-          </div>
-        </div>
+        <article class="mode-card b reveal">
+          <span class="num">02</span>
+          <h2>Presencial en Colegiales</h2>
+          <p>Un lugar donde el ruido baja, el cuerpo afloja y algo adentro empieza a acomodarse lentamente.</p>
+          <p class="fine">La dirección exacta se confirma al coordinar el primer turno.</p>
+          <div style="margin-top:1rem"><a class="line-link" href="contacto.html">Consultar por WhatsApp</a></div>
+        </article>
       </div>
     </section>
 
-    <section class="bg-photo" style="background-image:url('assets/img-pared.jpg');padding:clamp(5rem,10vw,9rem) 0">
+    <section class="band">
       <div class="wrap">
         <p class="statement reveal">Un espacio de escucha, sin juicio y sin exigencias.</p>
       </div>

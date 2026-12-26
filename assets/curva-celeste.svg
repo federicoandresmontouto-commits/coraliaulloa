@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" stroke="#4f8fc4" stroke-width="1" stroke-linecap="round" opacity="0.55">
+  <path d="M-20 120 C 160 40, 300 200, 420 300 S 640 520, 840 420"/>
+  <path d="M-20 360 C 120 300, 240 470, 330 640"/>
+  <path d="M520 -20 C 480 120, 620 220, 700 180 S 820 80, 860 140"/>
+</svg>

@@ -1,0 +1,42 @@
+/* Panel de administración: usa la misma paleta que el sitio */
+.admin { padding-top: 2.5rem; padding-bottom: 4rem; }
+.adm-block { padding: 2.2rem 0; border-top: 1px solid var(--line); }
+.adm-block h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 1.4rem; }
+.adm-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.4rem 2rem; align-items: end; }
+.adm-form .btn { justify-self: start; }
+.adm-list { display: grid; }
+.adm-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem 1.2rem;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.adm-row strong { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 500; color: var(--burgundy); line-height: 1.2; overflow-wrap: anywhere; }
+.adm-row .muted { font-size: 0.9rem; overflow-wrap: anywhere; }
+.adm-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end; }
+.adm-btn {
+  background: none;
+  border: 1px solid var(--slate);
+  color: var(--slate);
+  font: inherit;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+.adm-btn:hover { background: var(--slate); color: var(--celeste-hi); }
+.tag { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.3rem 0.6rem; border: 1px solid var(--slate); }
+.tag.ok { background: var(--celeste); }
+.tag.off { opacity: 0.6; }
+.code-box { margin-top: 1.6rem; padding: 1.6rem; background: var(--celeste); display: grid; gap: 0.6rem; }
+.code-box p { margin: 0; }
+.code-box .code { font-family: var(--serif); font-size: 2.2rem; letter-spacing: 0.08em; color: var(--burgundy); }
+.code-box .fine { color: var(--slate); }
+
+@media (max-width: 600px) {
+  .adm-row { grid-template-columns: 1fr; }
+  .adm-actions { justify-content: flex-start; }
+}

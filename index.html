@@ -13,15 +13,18 @@
 </head>
 <body>
 
-  <header class="wrap hdr">
-    <a class="lockup" href="index.html" aria-label="Coralia, inicio"><img src="assets/logo-circulo.svg" alt="Coralia"></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="index.html" aria-current="page">Inicio</a>
-      <a href="sobre.html">Sobre mí</a>
-      <a href="espacios.html">Espacios</a>
-      <a href="contacto.html">Contacto</a>
-      <a href="turnos.html">Turnos</a>
-    </nav>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="brand" href="index.html" aria-label="Coralia, inicio"><img src="assets/logo-wordmark.svg" alt="Coralia"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav id="nav" class="nav" aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="sobre.html">Sobre mí</a>
+        <a href="espacios.html">Espacios</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="turnos.html">Turnos</a>
+      </nav>
+    </div>
   </header>
 
   <main>
@@ -31,17 +34,16 @@
           <p class="eyebrow">Psicóloga · Colegiales y online</p>
           <h1>Hay lugares que no necesitan explicarse. <em>Se sienten.</em></h1>
           <p class="lead">Un espacio de escucha, sin juicio y sin exigencias, donde se puede aprender a volver a uno mismo.</p>
-          <div class="ctas">
-            <a class="arrow-link" href="contacto.html"><span class="ico-arrow"></span>Es mi primera vez</a>
-            <a class="arrow-link" href="turnos.html"><span class="ico-arrow"></span>Ya soy paciente</a>
+          <div class="hero-links">
+            <a class="line-link" href="contacto.html">Es mi primera vez</a>
+            <a class="line-link" href="turnos.html">Ya soy paciente</a>
           </div>
         </div>
-        <figure class="photo hero-photo reveal">
+        <figure class="hero-photo reveal">
           <img src="assets/coralia.jpg" alt="Coralia, psicóloga, sonriendo frente a una pared clara con plantas">
-          <span class="ring r1" aria-hidden="true"></span>
-          <span class="ring r2" aria-hidden="true"></span>
         </figure>
       </div>
+      <img class="trazo trazo-hero" src="assets/curva-celeste.svg" alt="">
     </section>
 
     <section class="band">
@@ -52,7 +54,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="tint">
       <div class="wrap">
         <p class="eyebrow reveal">Explorar</p>
         <div class="rows">
@@ -60,19 +62,19 @@
             <span class="n">01</span>
             <span class="t">Sobre mí</span>
             <span class="d">De la yoga a la psicología, mirando cada vez más profundamente.</span>
-            <span class="ico-arrow"></span>
+            <span class="go">→</span>
           </a>
           <a class="row reveal" href="espacios.html">
             <span class="n">02</span>
             <span class="t">Espacios</span>
             <span class="d">Online, o en el consultorio de Colegiales. Cada proceso tiene su tiempo.</span>
-            <span class="ico-arrow"></span>
+            <span class="go">→</span>
           </a>
           <a class="row reveal" href="contacto.html">
             <span class="n">03</span>
             <span class="t">Primera vez</span>
             <span class="d">Escribime por WhatsApp y coordinamos tu primera sesión.</span>
-            <span class="ico-arrow"></span>
+            <span class="go">→</span>
           </a>
         </div>
       </div>

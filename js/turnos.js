@@ -1,98 +1,111 @@
 (function () {
-  const cfg = window.CORALIA_CONFIG;
   const $ = (sel) => document.querySelector(sel);
 
   const DAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
   const DAYS_SHORT = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
   const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const MONTHS_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-  const pad = (n) => String(n).padStart(2, "0");
-  const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  const toMinutes = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
 
   const gateForm = $("#gate-form");
   const gateStatus = $("#gate-status");
   const bookingForm = $("#booking-form");
   const daysBox = $("#days");
   const slotsBox = $("#slots");
-  const slotInput = $("#slot-input");
-  const bookingStatus = $("#booking-status");
   const summary = $("#summary");
+  const bookingStatus = $("#booking-status");
+  const mineBox = $("#mine");
 
-  let chosenDay = null;   // Date
-  let chosenSlot = null;  // "AAAA-MM-DD HH:MM"
+  let days = [];
+  let chosenDay = null;
+  let chosenSlot = null;
 
-  async function sha256Hex(text) {
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-    return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  async function api(path, method = "GET", body) {
+    const res = await fetch(path, {
+      method,
+      credentials: "same-origin",
+      headers: body ? { "content-type": "application/json" } : {},
+      body: body ? JSON.stringify(body) : undefined
+    });
+    let data = {};
+    try { data = await res.json(); } catch (e) { /* sin cuerpo */ }
+    return { status: res.status, data };
+  }
+
+  function prettySlot(value) {
+    const [date, time] = value.split(" ");
+    const dt = new Date(date + "T12:00:00Z");
+    return `${DAYS[dt.getUTCDay()]} ${dt.getUTCDate()} de ${MONTHS[dt.getUTCMonth()]}, ${time} hs`;
+  }
+
+  function modality() {
+    return bookingForm.querySelector('input[name="modality"]:checked').value;
+  }
+
+  function showBooking() {
+    gateForm.hidden = true;
+    bookingForm.hidden = false;
+  }
+
+  function showGate() {
+    bookingForm.hidden = true;
+    gateForm.hidden = false;
+  }
+
+  async function load() {
+    const r = await api("/api/slots");
+    if (r.status === 401) { showGate(); return false; }
+    if (r.status !== 200) { bookingStatus.textContent = "No pudimos cargar los horarios. Probá de nuevo."; return false; }
+    days = r.data.days || [];
+    showBooking();
+    renderDays();
+    renderMine(r.data.mine || []);
+    chosenDay = null;
+    chosenSlot = null;
+    slotsBox.innerHTML = '<p class="muted">Elegí un día para ver los horarios.</p>';
+    updateSummary();
+    return true;
   }
 
   // Paso 01: ingreso con código personal
   gateForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const code = $("#code").value.trim().toUpperCase();
+    const code = $("#code").value.trim();
     if (!code) { gateStatus.textContent = "Escribí tu código personal."; return; }
-    if (!window.crypto || !crypto.subtle) {
-      gateStatus.textContent = "Para validar el código, abrí el sitio desde su dirección web (https).";
-      return;
-    }
-    const hash = await sha256Hex(code);
-    if (cfg.accessHashes.includes(hash)) {
-      gateForm.hidden = true;
-      bookingForm.hidden = false;
-      renderDays();
-      bookingForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    gateStatus.textContent = "Validando...";
+    const r = await api("/api/login", "POST", { code });
+    if (r.status === 200) {
+      gateStatus.textContent = "";
+      $("#code").value = "";
+      await load();
     } else {
       gateStatus.textContent = "Ese código no es válido. Si todavía no sos paciente, escribime por WhatsApp.";
     }
   });
 
-  // Turnos libres de un día
-  function slotsFor(date) {
-    if (!cfg.workDays.includes(date.getDay())) return [];
-    const out = [];
-    const start = toMinutes(cfg.dayStart);
-    const end = toMinutes(cfg.dayEnd);
-    const now = new Date();
-    const key = ymd(date);
-    for (let t = start; t + cfg.slotMinutes <= end; t += cfg.slotMinutes) {
-      const label = `${pad(Math.floor(t / 60))}:${pad(t % 60)}`;
-      const when = new Date(date.getFullYear(), date.getMonth(), date.getDate(), Math.floor(t / 60), t % 60);
-      if (when <= now) continue;
-      if (cfg.blocked.includes(`${key} ${label}`)) continue;
-      out.push({ value: `${key} ${label}`, label });
-    }
-    return out;
-  }
-
   function renderDays() {
     daysBox.innerHTML = "";
-    let count = 0;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    for (let i = 0; i <= cfg.daysAhead; i++) {
-      const d = new Date(today);
-      d.setDate(today.getDate() + i);
-      if (!slotsFor(d).length) continue;
+    if (!days.length) {
+      daysBox.innerHTML = '<p class="muted">Por ahora no hay días disponibles. Escribime por WhatsApp y coordinamos.</p>';
+      return;
+    }
+    days.forEach((d) => {
+      const dt = new Date(d.date + "T12:00:00Z");
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "day";
-      btn.innerHTML = `<span>${DAYS_SHORT[d.getDay()]}</span><strong>${d.getDate()}</strong><small>${MONTHS_SHORT[d.getMonth()]}</small>`;
+      btn.innerHTML = `<span>${DAYS_SHORT[dt.getUTCDay()]}</span><strong>${dt.getUTCDate()}</strong><small>${MONTHS_SHORT[dt.getUTCMonth()]}</small>`;
       btn.addEventListener("click", () => selectDay(d, btn));
       daysBox.appendChild(btn);
-      count++;
-    }
-    if (!count) daysBox.innerHTML = '<p class="muted">Por ahora no hay días disponibles. Escribime por WhatsApp y coordinamos.</p>';
+    });
   }
 
-  function selectDay(date, btn) {
+  function selectDay(day, btn) {
     document.querySelectorAll(".day").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    chosenDay = date;
+    chosenDay = day;
     chosenSlot = null;
-    slotInput.value = "";
     slotsBox.innerHTML = "";
-    slotsFor(date).forEach((s) => {
+    day.slots.forEach((s) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "slot";
@@ -101,7 +114,6 @@
         document.querySelectorAll(".slot").forEach((x) => x.classList.remove("selected"));
         b.classList.add("selected");
         chosenSlot = s.value;
-        slotInput.value = s.value;
         updateSummary();
       });
       slotsBox.appendChild(b);
@@ -109,25 +121,31 @@
     updateSummary();
   }
 
-  function modality() {
-    return bookingForm.querySelector('input[name="modality"]:checked').value;
-  }
-
-  function prettySlot(value) {
-    const [day, time] = value.split(" ");
-    const [y, m, d] = day.split("-").map(Number);
-    const dt = new Date(y, m - 1, d);
-    return `${DAYS[dt.getDay()]} ${d} de ${MONTHS[m - 1]}, ${time} hs`;
-  }
-
   function updateSummary() {
     if (chosenSlot) {
       summary.textContent = `${prettySlot(chosenSlot)} · ${modality()}`;
     } else if (chosenDay) {
-      summary.textContent = `${DAYS[chosenDay.getDay()]} ${chosenDay.getDate()} · elegí un horario`;
+      const dt = new Date(chosenDay.date + "T12:00:00Z");
+      summary.textContent = `${DAYS[dt.getUTCDay()]} ${dt.getUTCDate()} · elegí un horario`;
     } else {
       summary.textContent = "Elegí un día y un horario.";
     }
+  }
+
+  function renderMine(mine) {
+    if (!mine.length) { mineBox.innerHTML = ""; return; }
+    const title = document.createElement("p");
+    title.className = "eyebrow";
+    title.textContent = "Tus próximos turnos";
+    const list = document.createElement("ul");
+    list.style.cssText = "margin:0;padding:0;list-style:none;display:grid;gap:0.6rem;font-family:var(--serif);font-size:1.3rem;color:var(--burgundy)";
+    mine.forEach((m) => {
+      const li = document.createElement("li");
+      li.textContent = `${prettySlot(m.slot)} · ${m.modality}`;
+      list.appendChild(li);
+    });
+    mineBox.innerHTML = "";
+    mineBox.append(title, list);
   }
 
   $("#first-slot").addEventListener("click", () => {
@@ -140,40 +158,27 @@
 
   document.querySelectorAll('input[name="modality"]').forEach((r) => r.addEventListener("change", updateSummary));
 
-  async function send(data, subject) {
-    if (cfg.formEndpoint) {
-      const res = await fetch(cfg.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...data, _subject: subject })
-      });
-      if (!res.ok) throw new Error("send failed");
-      return "sent";
-    }
-    const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n");
-    window.location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    return "mail";
-  }
-
-  // Paso final: solicitud de turno
+  // Paso final: reservar
   bookingForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const fd = new FormData(bookingForm);
-    const data = {};
-    fd.forEach((v, k) => { data[k] = String(v).trim(); });
-    if (!data.name || !data.email) { bookingStatus.textContent = "Completá nombre y email."; return; }
     if (!chosenSlot) { bookingStatus.textContent = "Elegí un día y un horario."; return; }
-    data.modalidad = modality();
-    data.turno = prettySlot(chosenSlot);
-    bookingStatus.textContent = "Enviando...";
-    try {
-      const result = await send(data, `Turno de paciente: ${data.name}`);
-      bookingStatus.textContent = result === "sent"
-        ? `Gracias, ${data.name}. Recibí tu solicitud para ${data.turno}. Te escribo para confirmarla.`
-        : "Se abrió tu correo con la solicitud lista para enviar.";
-      if (result === "sent") bookingForm.reset();
-    } catch (err) {
-      bookingStatus.textContent = "Hubo un problema al enviar. Escribime por WhatsApp.";
+    bookingStatus.textContent = "Reservando...";
+    const r = await api("/api/book", "POST", { slot: chosenSlot, modality: modality() });
+    if (r.status === 200) {
+      const reserved = prettySlot(chosenSlot);
+      await load();
+      bookingStatus.textContent = `Listo. Reservaste el turno del ${reserved}.`;
+    } else if (r.status === 409) {
+      bookingStatus.textContent = "Ese horario ya no está disponible. Elegí otro.";
+      await load();
+    } else if (r.status === 401) {
+      bookingStatus.textContent = "Tu sesión venció. Ingresá de nuevo con tu código.";
+      showGate();
+    } else {
+      bookingStatus.textContent = "Hubo un problema al reservar. Escribime por WhatsApp.";
     }
   });
+
+  // Si ya había una sesión activa, entra directo
+  load();
 })();
