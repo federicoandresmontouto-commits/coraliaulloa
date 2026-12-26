@@ -2,28 +2,32 @@
   const cfg = window.CORALIA_CONFIG;
   const $ = (sel) => document.querySelector(sel);
 
-  const DAYS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-  const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const DAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+  const DAYS_SHORT = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const MONTHS_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   const pad = (n) => String(n).padStart(2, "0");
   const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const toMinutes = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
 
-  const gate = $("#gate");
   const gateForm = $("#gate-form");
   const gateStatus = $("#gate-status");
-  const booking = $("#booking");
   const bookingForm = $("#booking-form");
   const daysBox = $("#days");
   const slotsBox = $("#slots");
   const slotInput = $("#slot-input");
   const bookingStatus = $("#booking-status");
+  const summary = $("#summary");
+
+  let chosenDay = null;   // Date
+  let chosenSlot = null;  // "AAAA-MM-DD HH:MM"
 
   async function sha256Hex(text) {
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
 
-  // Ingreso de paciente con código personal
+  // Paso 01: ingreso con código personal
   gateForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const code = $("#code").value.trim().toUpperCase();
@@ -34,16 +38,16 @@
     }
     const hash = await sha256Hex(code);
     if (cfg.accessHashes.includes(hash)) {
-      gate.hidden = true;
-      booking.hidden = false;
+      gateForm.hidden = true;
+      bookingForm.hidden = false;
       renderDays();
-      booking.scrollIntoView({ behavior: "smooth", block: "start" });
+      bookingForm.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
       gateStatus.textContent = "Ese código no es válido. Si todavía no sos paciente, escribime por WhatsApp.";
     }
   });
 
-  // Turnos disponibles de un día
+  // Turnos libres de un día
   function slotsFor(date) {
     if (!cfg.workDays.includes(date.getDay())) return [];
     const out = [];
@@ -73,7 +77,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "day";
-      btn.innerHTML = `<span>${DAYS[d.getDay()]}</span><strong>${d.getDate()}</strong><small>${MONTHS[d.getMonth()]}</small>`;
+      btn.innerHTML = `<span>${DAYS_SHORT[d.getDay()]}</span><strong>${d.getDate()}</strong><small>${MONTHS_SHORT[d.getMonth()]}</small>`;
       btn.addEventListener("click", () => selectDay(d, btn));
       daysBox.appendChild(btn);
       count++;
@@ -84,6 +88,8 @@
   function selectDay(date, btn) {
     document.querySelectorAll(".day").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
+    chosenDay = date;
+    chosenSlot = null;
     slotInput.value = "";
     slotsBox.innerHTML = "";
     slotsFor(date).forEach((s) => {
@@ -94,10 +100,34 @@
       b.addEventListener("click", () => {
         document.querySelectorAll(".slot").forEach((x) => x.classList.remove("selected"));
         b.classList.add("selected");
+        chosenSlot = s.value;
         slotInput.value = s.value;
+        updateSummary();
       });
       slotsBox.appendChild(b);
     });
+    updateSummary();
+  }
+
+  function modality() {
+    return bookingForm.querySelector('input[name="modality"]:checked').value;
+  }
+
+  function prettySlot(value) {
+    const [day, time] = value.split(" ");
+    const [y, m, d] = day.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return `${DAYS[dt.getDay()]} ${d} de ${MONTHS[m - 1]}, ${time} hs`;
+  }
+
+  function updateSummary() {
+    if (chosenSlot) {
+      summary.textContent = `${prettySlot(chosenSlot)} · ${modality()}`;
+    } else if (chosenDay) {
+      summary.textContent = `${DAYS[chosenDay.getDay()]} ${chosenDay.getDate()} · elegí un horario`;
+    } else {
+      summary.textContent = "Elegí un día y un horario.";
+    }
   }
 
   $("#first-slot").addEventListener("click", () => {
@@ -108,12 +138,7 @@
     if (firstSlot) firstSlot.click();
   });
 
-  function prettySlot(value) {
-    const [day, time] = value.split(" ");
-    const [y, m, d] = day.split("-").map(Number);
-    const dt = new Date(y, m - 1, d);
-    return `${DAYS[dt.getDay()]} ${d} de ${MONTHS[m - 1]} a las ${time} hs`;
-  }
+  document.querySelectorAll('input[name="modality"]').forEach((r) => r.addEventListener("change", updateSummary));
 
   async function send(data, subject) {
     if (cfg.formEndpoint) {
@@ -130,15 +155,16 @@
     return "mail";
   }
 
+  // Paso final: solicitud de turno
   bookingForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = new FormData(bookingForm);
     const data = {};
     fd.forEach((v, k) => { data[k] = String(v).trim(); });
     if (!data.name || !data.email) { bookingStatus.textContent = "Completá nombre y email."; return; }
-    if (!data.slot) { bookingStatus.textContent = "Elegí un día y un horario."; return; }
-    data.modalidad = bookingForm.querySelector('input[name="modality"]:checked').value;
-    data.turno = prettySlot(data.slot);
+    if (!chosenSlot) { bookingStatus.textContent = "Elegí un día y un horario."; return; }
+    data.modalidad = modality();
+    data.turno = prettySlot(chosenSlot);
     bookingStatus.textContent = "Enviando...";
     try {
       const result = await send(data, `Turno de paciente: ${data.name}`);

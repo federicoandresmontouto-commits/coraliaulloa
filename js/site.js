@@ -4,10 +4,7 @@
   // Enlaces de contacto según config.js
   const waHref = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(cfg.whatsappText)}`;
   document.querySelectorAll("[data-wa]").forEach((a) => { a.href = waHref; });
-  document.querySelectorAll("[data-mail]").forEach((a) => {
-    a.href = `mailto:${cfg.email}`;
-    a.textContent = cfg.email;
-  });
+  document.querySelectorAll("[data-mail]").forEach((a) => { a.href = `mailto:${cfg.email}`; });
   document.querySelectorAll("[data-ig]").forEach((a) => { a.href = cfg.instagram; });
 
   // Animación de entrada

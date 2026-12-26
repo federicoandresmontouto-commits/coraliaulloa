@@ -6,104 +6,149 @@
   <title>Turnos · Coralia</title>
   <meta name="description" content="Reserva de turnos para pacientes de Coralia.">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="assets/logo-simbolo.png">
+  <link rel="icon" href="assets/logo-simbolo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <header class="site-header">
-    <a href="index.html" class="brand" aria-label="Coralia, inicio"><img src="assets/logo-wordmark.png" alt="Coralia"></a>
-    <nav aria-label="Principal">
+  <header class="wrap hdr">
+    <a class="lockup" href="index.html" aria-label="Coralia, inicio"><img src="assets/logo-circulo.svg" alt="Coralia"></a>
+    <nav class="nav" aria-label="Principal">
       <a href="index.html">Inicio</a>
       <a href="sobre.html">Sobre mí</a>
       <a href="espacios.html">Espacios</a>
       <a href="contacto.html">Contacto</a>
-      <a href="turnos.html" class="nav-cta" aria-current="page">Turnos</a>
+      <a href="turnos.html" aria-current="page">Turnos</a>
     </nav>
   </header>
 
   <main>
-    <section class="page-hero">
-      <div class="reveal">
-        <p class="eyebrow">Turnos</p>
-        <h1>Reservá tu <em>horario.</em></h1>
-        <p class="gate-note">Esta página es para pacientes que ya iniciaron su proceso. Si es tu primera consulta, escribime por WhatsApp.</p>
-        <div class="actions">
-          <a class="btn btn-ghost" data-wa href="#">Primera vez: WhatsApp</a>
+    <section style="padding-bottom:0">
+      <div class="wrap t-head">
+        <div>
+          <p class="eyebrow">Turnos</p>
+          <h1 style="max-width:12ch">Reservá tu <em>horario.</em></h1>
+        </div>
+        <div>
+          <p class="lead">Esta página es para pacientes que ya comenzaron su proceso. Si es tu primera consulta, escribime por WhatsApp y coordinamos.</p>
+          <a class="arrow-link" data-wa href="#" style="margin-top:1.6rem"><span class="ico-arrow"></span>Primera vez · WhatsApp</a>
         </div>
       </div>
-      <figure class="reveal" style="margin:0">
-        <img class="split-img" src="assets/bg-vaso.jpg" alt="Vaso de vidrio sobre un banco de madera" style="object-position:center 40%">
-      </figure>
     </section>
 
-    <section>
-      <div class="contact-grid">
-        <form id="gate-form" class="panel reveal" novalidate>
-          <p class="eyebrow">Acceso para pacientes</p>
-          <h2 style="margin-top:0">Ingresá tu código</h2>
-          <p class="fine">Es un código personal que te comparte Coralia. No es necesario crear una cuenta.</p>
-          <label>Código personal
-            <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false">
-          </label>
-          <p class="form-status" id="gate-status" role="status"></p>
-          <button class="btn" type="submit">Ingresar</button>
+    <section style="padding-top:clamp(2.5rem,5vw,4rem)">
+      <div class="wrap steps">
+
+        <form id="gate-form" class="step" novalidate>
+          <div class="step-head">
+            <span class="n">01</span>
+            <h2>Ingreso</h2>
+          </div>
+          <div class="step-body">
+            <label class="field">Código personal
+              <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            </label>
+            <div class="inline">
+              <button class="btn" type="submit">Ingresar</button>
+            </div>
+            <p class="status" id="gate-status" role="status"></p>
+            <p class="fine">Es un código personal que te comparte Coralia. No hace falta crear una cuenta.</p>
+          </div>
         </form>
 
-        <div class="reveal">
-          <p class="eyebrow">Cómo funciona</p>
-          <h2>Elegí día y horario</h2>
-          <p>Vas a ver los horarios libres de las próximas semanas. Podés elegir uno o pedir el primero disponible.</p>
-          <p class="fine">Te confirmamos la reserva por email.</p>
-        </div>
-      </div>
+        <form id="booking-form" novalidate hidden>
 
-      <form id="booking-form" class="panel reveal" novalidate hidden style="margin-top:3rem">
-        <fieldset>
-          <legend>Modalidad</legend>
-          <div class="choices">
-            <label class="chip"><input type="radio" name="modality" value="Online" checked><span>Online</span></label>
-            <label class="chip"><input type="radio" name="modality" value="Presencial en Colegiales"><span>Presencial · Colegiales</span></label>
+          <div class="step">
+            <div class="step-head">
+              <span class="n">02</span>
+              <h2>Modalidad</h2>
+            </div>
+            <div class="step-body">
+              <div class="choices">
+                <label class="choice"><input type="radio" name="modality" value="Online" checked> Online</label>
+                <label class="choice"><input type="radio" name="modality" value="Presencial en Colegiales"> Presencial · Colegiales</label>
+              </div>
+            </div>
           </div>
-        </fieldset>
 
-        <fieldset>
-          <legend>Día</legend>
-          <div id="days" class="days"></div>
-          <div><button type="button" class="btn btn-ghost btn-small" id="first-slot">Primer horario disponible</button></div>
-        </fieldset>
+          <div class="step">
+            <div class="step-head">
+              <span class="n">03</span>
+              <h2>Día</h2>
+            </div>
+            <div class="step-body">
+              <div id="days" class="days"></div>
+            </div>
+          </div>
 
-        <fieldset>
-          <legend>Horario</legend>
-          <div id="slots" class="slots"><p class="muted">Elegí un día para ver los horarios.</p></div>
-        </fieldset>
+          <div class="step">
+            <div class="step-head">
+              <span class="n">04</span>
+              <h2>Horario</h2>
+            </div>
+            <div class="step-body">
+              <div id="slots" class="slots"><p class="muted">Elegí un día para ver los horarios.</p></div>
+              <div><button type="button" class="text-btn" id="first-slot">Primer horario disponible</button></div>
+            </div>
+          </div>
 
-        <label>Nombre
-          <input name="name" required autocomplete="name">
-        </label>
-        <label>Email
-          <input name="email" type="email" required autocomplete="email">
-        </label>
-        <input type="hidden" id="slot-input" name="slot">
+          <div class="step">
+            <div class="step-head">
+              <span class="n">05</span>
+              <h2>Tus datos</h2>
+            </div>
+            <div class="step-body">
+              <div class="grid2">
+                <label class="field">Nombre
+                  <input name="name" required autocomplete="name">
+                </label>
+                <label class="field">Email
+                  <input name="email" type="email" required autocomplete="email">
+                </label>
+              </div>
+              <input type="hidden" id="slot-input" name="slot">
+            </div>
+          </div>
 
-        <p class="form-status" id="booking-status" role="status"></p>
-        <button class="btn" type="submit">Solicitar turno</button>
-      </form>
+          <div class="summary">
+            <p id="summary">Elegí un día y un horario.</p>
+            <button class="btn" type="submit">Solicitar turno</button>
+          </div>
+          <p class="status" id="booking-status" role="status"></p>
+        </form>
+
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <img class="foot-logo" src="assets/logo-simbolo.png" alt="">
-    <p>Este consultorio nace desde esa intención: ofrecer un lugar humano, cálido y seguro para quienes necesitan ser escuchados, comprenderse más profundamente y construir nuevas maneras de sentirse mejor.</p>
-    <div class="links">
-      <a data-wa href="#">WhatsApp 11 6756 2049</a>
-      <a data-ig href="#">Instagram @Coralia_Ulloa</a>
-      <a data-mail href="#">coraliaulloa@gmail.com</a>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div><img class="foot-logo" src="assets/logo-wordmark.svg" alt="Coralia"></div>
+        <div class="foot-col">
+          <p class="eyebrow">Navegar</p>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="sobre.html">Sobre mí</a></li>
+            <li><a href="espacios.html">Espacios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="turnos.html">Turnos</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <p class="eyebrow">Escribime</p>
+          <ul>
+            <li><a data-wa href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.2 3 2.5 5.4 5.5 6.5l1.2-1.4-1.8-1-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.9z"/></svg>WhatsApp 11 6756 2049</a></li>
+            <li><a data-mail href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="5.5" width="18" height="13"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>coraliaulloa@gmail.com</a></li>
+            <li><a data-ig href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>@Coralia_Ulloa</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot-bottom">© Coralia · Colegiales, Buenos Aires</p>
     </div>
-    <p class="small">© Coralia · Colegiales, Buenos Aires</p>
   </footer>
 
   <script src="js/config.js"></script>

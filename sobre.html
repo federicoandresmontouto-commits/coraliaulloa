@@ -5,80 +5,94 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sobre mí · Coralia</title>
   <meta name="description" content="Coralia: psicóloga y maestra de yoga. Acompaña procesos de crecimiento personal.">
-  <link rel="icon" href="assets/logo-simbolo.png">
+  <link rel="icon" href="assets/logo-simbolo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <header class="site-header">
-    <a href="index.html" class="brand" aria-label="Coralia, inicio"><img src="assets/logo-wordmark.png" alt="Coralia"></a>
-    <nav aria-label="Principal">
+  <header class="wrap hdr">
+    <a class="lockup" href="index.html" aria-label="Coralia, inicio"><img src="assets/logo-circulo.svg" alt="Coralia"></a>
+    <nav class="nav" aria-label="Principal">
       <a href="index.html">Inicio</a>
       <a href="sobre.html" aria-current="page">Sobre mí</a>
       <a href="espacios.html">Espacios</a>
       <a href="contacto.html">Contacto</a>
-      <a href="turnos.html" class="nav-cta">Turnos</a>
+      <a href="turnos.html">Turnos</a>
     </nav>
   </header>
 
   <main>
-    <section class="page-hero">
-      <div class="reveal">
-        <p class="eyebrow">Sobre mí</p>
-        <h1>Mirar cada vez más profundamente en <em>mí misma.</em></h1>
-        <p>Convertirme en psicóloga, mientras me desarrollaba como maestra de yoga, me empujó a mirar cada vez más profundamente en mí misma.</p>
+    <section style="padding-bottom:0">
+      <div class="wrap page-head">
+        <div class="reveal">
+          <p class="eyebrow">Sobre mí</p>
+          <h1>Mirar cada vez más profundamente en <em>mí misma.</em></h1>
+        </div>
+        <figure class="photo reveal">
+          <img src="assets/img-vaso.jpg" alt="Vaso de vidrio sobre un banco de madera">
+          <img class="curve" src="assets/curva.svg" alt="">
+        </figure>
       </div>
-      <figure class="reveal" style="margin:0">
-        <img class="split-img" src="assets/coralia.jpg" alt="Coralia sonriendo" style="object-position:center 25%">
-      </figure>
     </section>
 
     <section>
-      <div class="split">
-        <div class="reveal">
-          <p class="eyebrow">Mi propósito</p>
-          <h2>Estar al servicio de las personas.</h2>
+      <div class="wrap split wide-left">
+        <p class="statement reveal" style="font-size:clamp(1.9rem,3.4vw,3rem);max-width:none">Convertirme en psicóloga, mientras me desarrollaba como maestra de yoga, me empujó a mirar cada vez más profundamente en mí misma.</p>
+        <div class="stack reveal">
           <p>Mi propósito es estar al servicio de las personas, ayudar a que se sientan mejor y puedan vivir de la manera más liviana y plena posible.</p>
           <p>Acompaño a soltar los pensamientos negativos que nos condicionan, para aprender a estar presentes y a ser más amables y pacientes con nosotros mismos.</p>
-        </div>
-        <div class="reveal center">
-          <img class="wave" src="assets/logo-simbolo.png" alt="">
-          <p class="eyebrow">Un proceso</p>
-          <h2>Cada proceso tiene su tiempo.</h2>
+          <p class="strong">Me siento agradecida de poder acompañar a personas de distintos lugares del mundo en sus procesos de crecimiento personal.</p>
         </div>
       </div>
     </section>
 
-    <section class="quote-blue">
-      <div class="reveal">
-        <p>Me siento agradecida de poder acompañar a personas de distintos lugares del mundo en sus procesos de crecimiento personal.</p>
+    <section class="bg-photo" style="background-image:url('assets/img-sombra.jpg');padding:clamp(5rem,10vw,9rem) 0">
+      <div class="wrap">
+        <p class="eyebrow reveal">Este consultorio</p>
+        <h2 class="reveal" style="max-width:20ch;margin-bottom:2rem">Nace desde una intención.</h2>
+        <p class="reveal" style="max-width:40rem;font-size:1.15rem;line-height:1.75">Este consultorio nace desde esa intención: ofrecer un lugar humano, cálido y seguro para quienes necesitan ser escuchados, comprenderse más profundamente y construir nuevas maneras de sentirse mejor.</p>
       </div>
     </section>
 
-    <section class="center">
-      <div class="reveal">
-        <p class="eyebrow">Siguiente paso</p>
-        <h2>¿Querés empezar?</h2>
-        <div class="actions" style="justify-content:center">
-          <a class="btn" href="contacto.html">Escribirme por WhatsApp</a>
-          <a class="btn btn-ghost" href="espacios.html">Ver modalidades</a>
+    <section>
+      <div class="wrap">
+        <p class="statement reveal" style="max-width:none">Cada proceso tiene su tiempo.</p>
+        <div class="ctas" style="display:flex;gap:2.4rem;flex-wrap:wrap;margin-top:2.6rem">
+          <a class="arrow-link reveal" href="espacios.html"><span class="ico-arrow"></span>Ver espacios</a>
+          <a class="arrow-link reveal" href="contacto.html"><span class="ico-arrow"></span>Escribirme</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <img class="foot-logo" src="assets/logo-simbolo.png" alt="">
-    <p>Este consultorio nace desde esa intención: ofrecer un lugar humano, cálido y seguro para quienes necesitan ser escuchados, comprenderse más profundamente y construir nuevas maneras de sentirse mejor.</p>
-    <div class="links">
-      <a data-wa href="#">WhatsApp 11 6756 2049</a>
-      <a data-ig href="#">Instagram @Coralia_Ulloa</a>
-      <a data-mail href="#">coraliaulloa@gmail.com</a>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div><img class="foot-logo" src="assets/logo-wordmark.svg" alt="Coralia"></div>
+        <div class="foot-col">
+          <p class="eyebrow">Navegar</p>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="sobre.html">Sobre mí</a></li>
+            <li><a href="espacios.html">Espacios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="turnos.html">Turnos</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <p class="eyebrow">Escribime</p>
+          <ul>
+            <li><a data-wa href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.2 3 2.5 5.4 5.5 6.5l1.2-1.4-1.8-1-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.9z"/></svg>WhatsApp 11 6756 2049</a></li>
+            <li><a data-mail href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="5.5" width="18" height="13"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>coraliaulloa@gmail.com</a></li>
+            <li><a data-ig href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>@Coralia_Ulloa</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot-bottom">© Coralia · Colegiales, Buenos Aires</p>
     </div>
-    <p class="small">© Coralia · Colegiales, Buenos Aires</p>
   </footer>
 
   <script src="js/config.js"></script>
