@@ -40,20 +40,16 @@ Todo vive en este repositorio de GitHub y se publica con Cloudflare Pages. No ha
 
 En Pages → **Settings** → **Environment variables** (marcar como *Encrypted*):
 
-- `SESSION_SECRET`: una cadena larga y aleatoria, por ejemplo la salida de `openssl rand -hex 32`.
-- `ACCESS_TEAM_DOMAIN`: el dominio de tu equipo en Access, por ejemplo `tu-equipo.cloudflareaccess.com`.
-- `ACCESS_AUD`: el valor *Application Audience (AUD) Tag* de la aplicación de Access (paso 5).
+- `SESSION_SECRET`: una cadena larga y aleatoria (por ejemplo `openssl rand -hex 32`). Firma las sesiones de pacientes y de administración.
+- `ADMIN_PASSWORD`: la contraseña con la que Coralia entra a `/admin`. Elegila vos y guardala en un gestor de contraseñas.
 
 Después de cargarlas, volver a desplegar el sitio.
 
-### 5. Cloudflare Access (protege la administración)
+### 5. Seguridad de la administración
 
-1. Zero Trust → **Access** → **Applications** → **Add an application** → **Self-hosted**.
-2. Dominio de la aplicación: tu dominio de Pages, con dos rutas: `/admin` y `/api/admin`. Agregar una segunda aplicación igual si Cloudflare lo pide.
-3. Política: **Allow**, con *Emails* igual a `coraliaulloa@gmail.com` (y el tuyo). Método de ingreso: *One-time PIN* por email.
-4. Copiar el **AUD** de la aplicación a `ACCESS_AUD`.
+`/admin` y `/api/admin` piden la contraseña `ADMIN_PASSWORD`. Al ingresar se guarda una cookie firmada que vence a las 8 horas. Sin esa cookie, la API responde 401 y no muestra datos de pacientes.
 
-Cualquier otra persona que entre a `/admin` o `/api/admin` recibe la pantalla de Access y no puede pasar.
+Recomendado: en Cloudflare → **Security** → **WAF** → **Rate limiting rules**, limitar `POST /api/admin/login` y `POST /api/login` (por ejemplo 10 intentos por minuto por IP) para frenar intentos de adivinar la contraseña o los códigos.
 
 ## Uso diario
 

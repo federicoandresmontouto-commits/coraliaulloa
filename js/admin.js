@@ -143,7 +143,32 @@
     }
   });
 
-  loadPatients();
-  loadBookings();
-  loadBlocks();
+  function showLogin() {
+    $("#admin-login").hidden = false;
+    $("#admin-main").hidden = true;
+  }
+
+  function showPanel() {
+    $("#admin-login").hidden = true;
+    $("#admin-main").hidden = false;
+    loadPatients();
+    loadBookings();
+    loadBlocks();
+  }
+
+  $("#login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const r = await api("/api/admin/login", "POST", { password: String(f.get("password") || "") });
+    if (r.status === 200) {
+      e.currentTarget.reset();
+      $("#login-status").textContent = "";
+      showPanel();
+    } else {
+      $("#login-status").textContent = r.status === 401 ? "Contraseña incorrecta." : "No se pudo ingresar. Revisá la configuración.";
+    }
+  });
+
+  // Si no hay cookie de administración válida, se pide la contraseña.
+  api("/api/admin/patients").then((r) => (r.status === 401 ? showLogin() : showPanel()));
 })();

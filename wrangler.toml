@@ -8,7 +8,6 @@ pages_build_output_dir = "."
 # La base D1 se crea con: npx wrangler d1 create coralia
 # y se vincula en Pages → Settings → Bindings (nombre DB).
 
-# Variables que NO van acá (son secretos, se cargan en el panel):
-#   SESSION_SECRET   - cadena aleatoria larga, para firmar las sesiones de pacientes
-#   ACCESS_TEAM_DOMAIN - por ejemplo "tu-equipo.cloudflareaccess.com"
-#   ACCESS_AUD       - el "Application Audience (AUD)" de Cloudflare Access
+# Variables que NO van acá (son secretos, se cargan en el panel de Pages):
+#   SESSION_SECRET - cadena aleatoria larga, firma las sesiones
+#   ADMIN_PASSWORD - contraseña de ingreso a /admin

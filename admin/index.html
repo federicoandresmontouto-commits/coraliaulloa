@@ -19,7 +19,18 @@
     </div>
   </header>
 
-  <main class="wrap admin">
+  <main id="admin-login" class="wrap admin" hidden>
+    <section class="adm-block">
+      <h2>Ingreso</h2>
+      <form id="login-form" class="adm-form">
+        <label class="field">Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Ingresar</button>
+      </form>
+      <p id="login-status" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <main id="admin-main" class="wrap admin" hidden>
 
     <section class="adm-block">
       <h2>Nueva paciente</h2>

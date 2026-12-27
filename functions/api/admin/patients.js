@@ -1,7 +1,7 @@
 import { json, newCode, normalizeCode, sha256Hex } from "../../_lib/util.js";
 import { isAdmin } from "../../_lib/auth.js";
 
-// Listado y alta de pacientes. Solo administración (Cloudflare Access).
+// Listado y alta de pacientes. Solo administración (cookie de ingreso).
 
 export async function onRequestGet({ request, env }) {
   if (!(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401);
