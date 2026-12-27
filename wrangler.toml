@@ -5,8 +5,11 @@ name = "coralia"
 compatibility_date = "2026-01-01"
 pages_build_output_dir = "."
 
-# La base D1 se crea con: npx wrangler d1 create coralia
-# y se vincula en Pages → Settings → Bindings (nombre DB).
+# Base D1 (binding DB) - el ID es público, no es un secreto.
+[[d1_databases]]
+binding = "DB"
+database_name = "coralia"
+database_id = "9395a73f-b8e6-408c-8594-e8c5606a4b51"
 
 # Variables que NO van acá (son secretos, se cargan en el panel de Pages):
 #   SESSION_SECRET - cadena aleatoria larga, firma las sesiones
