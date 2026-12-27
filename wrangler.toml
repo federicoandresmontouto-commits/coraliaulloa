@@ -5,11 +5,8 @@ name = "coralia"
 compatibility_date = "2026-01-01"
 pages_build_output_dir = "."
 
-[[d1_databases]]
-binding = "DB"
-database_name = "coralia"
-# Reemplazar por el ID que muestra Cloudflare al crear la base (ver README).
-database_id = "REEMPLAZAR-POR-ID-DE-D1"
+# La base D1 se crea con: npx wrangler d1 create coralia
+# y se vincula en Pages → Settings → Bindings (nombre DB).
 
 # Variables que NO van acá (son secretos, se cargan en el panel):
 #   SESSION_SECRET   - cadena aleatoria larga, para firmar las sesiones de pacientes
